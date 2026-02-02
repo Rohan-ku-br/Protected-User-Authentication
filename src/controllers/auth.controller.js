@@ -72,23 +72,23 @@ async function userController(req, res) {
         })
     }
 
-    try {
-        const decode = await jwt.verify(token, process.env.jwt_secret)
+    // try {
+    //     const decode = await jwt.verify(token, process.env.jwt_secret)
 
-        const user = await userModel.findOne({
-            _id: decode.id
-        }).select("-password -__v")
+    //     const user = await userModel.findOne({
+    //         _id: decode.id
+    //     }).select("-password -__v")
 
-        res.status(200).json({
-            message: "user data fetch successfully",
-            user
-        })
-    }
-    catch (err) {
-        return res.status(401).json({
-            message: `not valid token, ${err}`
-        })
-    }
+    //     res.status(200).json({
+    //         message: "user data fetch successfully",
+    //         user
+    //     })
+    // }
+    // catch (err) {
+    //     return res.status(401).json({
+    //         message: `not valid token, ${err}`
+    //     })
+    // }
 
 
 
